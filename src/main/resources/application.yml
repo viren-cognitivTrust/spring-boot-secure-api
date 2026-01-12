@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: spring-boot-secure-api
+  datasource:
+    url: ${DATABASE_URL:jdbc:h2:mem:securedb}
+    username: ${DATABASE_USERNAME:sa}
+    password: ${DATABASE_PASSWORD:}
+    driver-class-name: ${DATABASE_DRIVER:org.h2.Driver}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc:
+          batch_size: 20
+  jackson:
+    default-property-inclusion: non_null
+
+server:
+  port: ${SERVER_PORT:8443}
+  error:
+    include-message: never
+    include-binding-errors: never
+    include-stacktrace: never
+    include-exception: false
+  max-http-request-header-size: 8KB
+  servlet:
+    context-path: /api
+
+logging:
+  level:
+    root: INFO
+    com.secure: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:}
+    expiration-ms: ${JWT_EXPIRATION_MS:3600000}
+  security:
+    allowed-origins: ${ALLOWED_ORIGINS:}
+    rate-limit:
+      capacity: ${RATE_LIMIT_CAPACITY:100}
+      refill-tokens: ${RATE_LIMIT_REFILL:10}
+      refill-duration-seconds: ${RATE_LIMIT_REFILL_DURATION:60}
+
